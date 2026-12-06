@@ -1,0 +1,31 @@
+# Fly.io configuration for LUTANGAI v1.0.0 Web + /ws Relay
+# Deploy from lutangai_flutter root after building Flutter web (`flutter build web --release`):
+#   fly launch --config deploy/fly.toml --copy-config --no-deploy
+#   fly deploy --config deploy/fly.toml --dockerfile deploy/Dockerfile
+
+app = "lutangai-server"
+primary_region = "sin"
+
+[build]
+  dockerfile = "deploy/Dockerfile"
+
+[env]
+  HOST = "0.0.0.0"
+  PORT = "9000"
+  WS_PATH = "/ws"
+  PROXIED = "true"
+  LOG_FORMAT = "json"
+
+[http_service]
+  internal_port = 9000
+  force_https = true
+  auto_stop_machines = "off"
+  auto_start_machines = true
+  min_machines_running = 1
+
+  [[http_service.checks]]
+    interval = "15s"
+    timeout = "4s"
+    grace_period = "10s"
+    method = "GET"
+    path = "/health"

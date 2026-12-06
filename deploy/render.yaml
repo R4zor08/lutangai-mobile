@@ -1,0 +1,17 @@
+# Render Blueprint for LUTANGAI v1.0.0 Online /ws Multiplayer Relay
+services:
+  - type: web
+    name: lutangai-relay
+    runtime: node
+    rootDir: server
+    buildCommand: npm ci --omit=dev
+    startCommand: node index.mjs --signalling-only --proxied
+    healthCheckPath: /health
+    autoDeploy: false
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: LOG_FORMAT
+        value: json
+      - key: WS_PATH
+        value: /ws

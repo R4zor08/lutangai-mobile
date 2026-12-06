@@ -1,0 +1,27 @@
+[Unit]
+Description=LUTANGAI v1.0.0 Web & /ws Multiplayer Relay Server
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=lutangai
+Group=lutangai
+WorkingDirectory=/opt/lutangai/server
+Environment=NODE_ENV=production
+Environment=HOST=127.0.0.1
+Environment=PORT=9000
+Environment=WS_PATH=/ws
+Environment=WEB_DIR=/opt/lutangai/build/web
+Environment=PROXIED=true
+Environment=LOG_FORMAT=json
+ExecStart=/usr/bin/node /opt/lutangai/server/index.mjs --proxied
+Restart=always
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ReadWritePaths=/var/log/lutangai
+
+[Install]
+WantedBy=multi-user.target

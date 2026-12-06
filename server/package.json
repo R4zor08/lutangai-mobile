@@ -1,0 +1,18 @@
+{
+  "name": "lutangai-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Production WebSocket (/ws) multiplayer relay and Flutter Web host for LUTANGAI v1.0.0.",
+  "type": "module",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "start": "node index.mjs",
+    "start:relay": "node index.mjs --signalling-only",
+    "test": "node --test server.test.mjs"
+  },
+  "dependencies": {
+    "ws": "^8.23.1"
+  }
+}

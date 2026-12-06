@@ -1,0 +1,38 @@
+{
+    "id": "lutangai",
+    "name": "LUTANGAI — Flip. Run. Survive. Win.",
+    "short_name": "LUTANGAI",
+    "start_url": ".",
+    "display": "fullscreen",
+    "display_override": ["fullscreen", "standalone"],
+    "background_color": "#11151B",
+    "theme_color": "#11151B",
+    "description": "A gravity-switching arcade racer for up to eight runners, solo or on the same Wi-Fi.",
+    "orientation": "landscape",
+    "categories": ["games"],
+    "prefer_related_applications": false,
+    "icons": [
+        {
+            "src": "icons/Icon-192.png",
+            "sizes": "192x192",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-512.png",
+            "sizes": "512x512",
+            "type": "image/png"
+        },
+        {
+            "src": "icons/Icon-maskable-192.png",
+            "sizes": "192x192",
+            "type": "image/png",
+            "purpose": "maskable"
+        },
+        {
+            "src": "icons/Icon-maskable-512.png",
+            "sizes": "512x512",
+            "type": "image/png",
+            "purpose": "maskable"
+        }
+    ]
+}

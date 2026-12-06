@@ -1,0 +1,16 @@
+# Copy to android/key.properties (which is git-ignored) and fill in real values.
+# android/app/build.gradle.kts reads this file for the `release` signing config.
+# If key.properties is missing, release builds fall back to the DEBUG key and
+# print a warning -- never publish a build signed that way.
+#
+# Generate a keystore (once; back it up -- losing it means you can never update
+# the app under the same signing identity):
+#
+#   keytool -genkeypair -v -keystore android/keystore/lutangai-release.jks ^
+#     -alias lutangai -keyalg RSA -keysize 2048 -validity 10000
+#
+storePassword=CHANGE_ME
+keyPassword=CHANGE_ME
+keyAlias=lutangai
+# Path is relative to the android/ directory.
+storeFile=keystore/lutangai-release.jks

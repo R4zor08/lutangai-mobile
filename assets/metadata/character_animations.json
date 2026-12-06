@@ -1,0 +1,126 @@
+{
+  "sheetWidth": 1152,
+  "sheetHeight": 128,
+  "frameWidth": 128,
+  "frameHeight": 128,
+  "frameCount": 9,
+  "bodyHeight": 96,
+  "pivot": {
+    "x": 70,
+    "y": 125
+  },
+  "scaleFactorFromSourceSheet": 0.76,
+  "frameMeaning": {
+    "0": "stance",
+    "1-6": "run_cycle",
+    "7": "gravity_switch",
+    "8": "inverted_tumble"
+  },
+  "animations": {
+    "idle": {
+      "frames": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "ready": {
+      "frames": [
+        0,
+        4,
+        0,
+        4
+      ],
+      "fps": 4,
+      "loop": true
+    },
+    "run": {
+      "frames": [
+        1,
+        2,
+        3,
+        4,
+        5,
+        6
+      ],
+      "fps": 14,
+      "loop": true
+    },
+    "switch": {
+      "frames": [
+        7,
+        7,
+        8,
+        8
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "fall": {
+      "frames": [
+        3
+      ],
+      "fps": 8,
+      "loop": true
+    },
+    "land": {
+      "frames": [
+        4,
+        1,
+        1,
+        1
+      ],
+      "fps": 16,
+      "loop": false
+    },
+    "hit": {
+      "frames": [
+        7,
+        7,
+        7,
+        7
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "eliminate": {
+      "frames": [
+        8,
+        8,
+        8,
+        8,
+        8,
+        8
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "respawn": {
+      "frames": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "fps": 12,
+      "loop": false
+    },
+    "victory": {
+      "frames": [
+        7,
+        0,
+        7,
+        0,
+        7,
+        0
+      ],
+      "fps": 6,
+      "loop": true
+    }
+  }
+}

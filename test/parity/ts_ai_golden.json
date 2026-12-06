@@ -1,0 +1,1106 @@
+{
+  "byDifficulty": {
+    "easy": {
+      "seed": 20264,
+      "ticksRun": 1800,
+      "elapsedMs": 108.24,
+      "msPerFrame": 0.0601,
+      "stateTransitions": [
+        {
+          "tick": 1,
+          "state": "Running"
+        },
+        {
+          "tick": 260,
+          "state": "Switching"
+        },
+        {
+          "tick": 261,
+          "state": "Falling"
+        },
+        {
+          "tick": 313,
+          "state": "Running"
+        },
+        {
+          "tick": 442,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 457,
+          "state": "Switching"
+        },
+        {
+          "tick": 458,
+          "state": "Falling"
+        },
+        {
+          "tick": 500,
+          "state": "Running"
+        },
+        {
+          "tick": 682,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 698,
+          "state": "Switching"
+        },
+        {
+          "tick": 699,
+          "state": "Falling"
+        },
+        {
+          "tick": 734,
+          "state": "Running"
+        },
+        {
+          "tick": 863,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 873,
+          "state": "Switching"
+        },
+        {
+          "tick": 874,
+          "state": "Falling"
+        },
+        {
+          "tick": 908,
+          "state": "Running"
+        },
+        {
+          "tick": 918,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 928,
+          "state": "Switching"
+        },
+        {
+          "tick": 929,
+          "state": "Falling"
+        },
+        {
+          "tick": 967,
+          "state": "Running"
+        },
+        {
+          "tick": 1050,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1064,
+          "state": "Switching"
+        },
+        {
+          "tick": 1065,
+          "state": "Falling"
+        },
+        {
+          "tick": 1101,
+          "state": "Running"
+        },
+        {
+          "tick": 1243,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1259,
+          "state": "Switching"
+        },
+        {
+          "tick": 1260,
+          "state": "Falling"
+        },
+        {
+          "tick": 1296,
+          "state": "Running"
+        },
+        {
+          "tick": 1393,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1404,
+          "state": "Switching"
+        },
+        {
+          "tick": 1405,
+          "state": "Falling"
+        },
+        {
+          "tick": 1471,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1503,
+          "state": "Respawning"
+        },
+        {
+          "tick": 1569,
+          "state": "Running"
+        },
+        {
+          "tick": 1623,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1701,
+          "state": "Respawning"
+        },
+        {
+          "tick": 1767,
+          "state": "Running"
+        }
+      ],
+      "bots": [
+        {
+          "id": "ai-0",
+          "charId": "dash",
+          "name": "Bolt",
+          "x": 4600.103999999989,
+          "y": 278,
+          "g": 1,
+          "switches": 8,
+          "deaths": 2,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-1",
+          "charId": "leaf",
+          "name": "Kidlat",
+          "x": 4632.500000000019,
+          "y": 278,
+          "g": 1,
+          "switches": 8,
+          "deaths": 2,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-2",
+          "charId": "spark",
+          "name": "Sinag",
+          "x": 4587.485333333324,
+          "y": 278,
+          "g": 1,
+          "switches": 10,
+          "deaths": 2,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-3",
+          "charId": "mist",
+          "name": "Hangin",
+          "x": 4877.408706666672,
+          "y": 410.5833333333335,
+          "g": 1,
+          "switches": 9,
+          "deaths": 2,
+          "finished": false,
+          "finishTime": null,
+          "state": "Respawning"
+        },
+        {
+          "id": "ai-4",
+          "charId": "rush",
+          "name": "Tala",
+          "x": 4949.522666666752,
+          "y": 408.33333333333366,
+          "g": 1,
+          "switches": 10,
+          "deaths": 2,
+          "finished": false,
+          "finishTime": null,
+          "state": "Respawning"
+        },
+        {
+          "id": "ai-5",
+          "charId": "pixie",
+          "name": "Bituin",
+          "x": 4879.777333333358,
+          "y": 410.5833333333335,
+          "g": 1,
+          "switches": 8,
+          "deaths": 3,
+          "finished": false,
+          "finishTime": null,
+          "state": "Respawning"
+        },
+        {
+          "id": "ai-6",
+          "charId": "wave",
+          "name": "Alon",
+          "x": 4746.432000000022,
+          "y": 278,
+          "g": 1,
+          "switches": 10,
+          "deaths": 2,
+          "finished": false,
+          "finishTime": null,
+          "state": "Evaluating"
+        }
+      ]
+    },
+    "normal": {
+      "seed": 20266,
+      "ticksRun": 1800,
+      "elapsedMs": 108.76,
+      "msPerFrame": 0.0604,
+      "stateTransitions": [
+        {
+          "tick": 5,
+          "state": "Running"
+        },
+        {
+          "tick": 223,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 234,
+          "state": "Switching"
+        },
+        {
+          "tick": 235,
+          "state": "Falling"
+        },
+        {
+          "tick": 271,
+          "state": "Running"
+        },
+        {
+          "tick": 320,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 328,
+          "state": "Switching"
+        },
+        {
+          "tick": 329,
+          "state": "Falling"
+        },
+        {
+          "tick": 365,
+          "state": "Running"
+        },
+        {
+          "tick": 546,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 553,
+          "state": "Switching"
+        },
+        {
+          "tick": 554,
+          "state": "Falling"
+        },
+        {
+          "tick": 587,
+          "state": "Running"
+        },
+        {
+          "tick": 777,
+          "state": "Switching"
+        },
+        {
+          "tick": 778,
+          "state": "Falling"
+        },
+        {
+          "tick": 812,
+          "state": "Running"
+        },
+        {
+          "tick": 1055,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1063,
+          "state": "Switching"
+        },
+        {
+          "tick": 1064,
+          "state": "Falling"
+        },
+        {
+          "tick": 1086,
+          "state": "Running"
+        },
+        {
+          "tick": 1106,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1120,
+          "state": "Switching"
+        },
+        {
+          "tick": 1121,
+          "state": "Falling"
+        },
+        {
+          "tick": 1144,
+          "state": "Running"
+        },
+        {
+          "tick": 1196,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1206,
+          "state": "Switching"
+        },
+        {
+          "tick": 1207,
+          "state": "Falling"
+        },
+        {
+          "tick": 1242,
+          "state": "Running"
+        },
+        {
+          "tick": 1293,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1318,
+          "state": "Switching"
+        },
+        {
+          "tick": 1320,
+          "state": "Falling"
+        },
+        {
+          "tick": 1357,
+          "state": "Running"
+        },
+        {
+          "tick": 1466,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1476,
+          "state": "Switching"
+        },
+        {
+          "tick": 1477,
+          "state": "Falling"
+        },
+        {
+          "tick": 1497,
+          "state": "Running"
+        },
+        {
+          "tick": 1558,
+          "state": "Falling"
+        },
+        {
+          "tick": 1578,
+          "state": "Running"
+        }
+      ],
+      "bots": [
+        {
+          "id": "ai-0",
+          "charId": "dash",
+          "name": "Sinag",
+          "x": 5730.566853333353,
+          "y": 64,
+          "g": -1,
+          "switches": 9,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-1",
+          "charId": "leaf",
+          "name": "Ulan",
+          "x": 5850.094261333381,
+          "y": 64,
+          "g": -1,
+          "switches": 11,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-2",
+          "charId": "spark",
+          "name": "Tala",
+          "x": 5902.695173333359,
+          "y": 85,
+          "g": 1,
+          "switches": 10,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Falling"
+        },
+        {
+          "id": "ai-3",
+          "charId": "mist",
+          "name": "Hangin",
+          "x": 5036.342666666717,
+          "y": 64,
+          "g": -1,
+          "switches": 9,
+          "deaths": 1,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-4",
+          "charId": "rush",
+          "name": "Agos",
+          "x": 3986.466666666659,
+          "y": 278,
+          "g": 1,
+          "switches": 8,
+          "deaths": 2,
+          "finished": false,
+          "finishTime": null,
+          "state": "Evaluating"
+        },
+        {
+          "id": "ai-5",
+          "charId": "pixie",
+          "name": "Dagat",
+          "x": 5810.8810266666505,
+          "y": 64,
+          "g": -1,
+          "switches": 9,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-6",
+          "charId": "wave",
+          "name": "Bolt",
+          "x": 5960.0737066666425,
+          "y": 150,
+          "g": 1,
+          "switches": 10,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        }
+      ]
+    },
+    "hard": {
+      "seed": 20264,
+      "ticksRun": 1800,
+      "elapsedMs": 161.7,
+      "msPerFrame": 0.0898,
+      "stateTransitions": [
+        {
+          "tick": 1,
+          "state": "Running"
+        },
+        {
+          "tick": 266,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 274,
+          "state": "Switching"
+        },
+        {
+          "tick": 275,
+          "state": "Falling"
+        },
+        {
+          "tick": 308,
+          "state": "Running"
+        },
+        {
+          "tick": 418,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 425,
+          "state": "Switching"
+        },
+        {
+          "tick": 426,
+          "state": "Falling"
+        },
+        {
+          "tick": 462,
+          "state": "Running"
+        },
+        {
+          "tick": 656,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 661,
+          "state": "Switching"
+        },
+        {
+          "tick": 663,
+          "state": "Falling"
+        },
+        {
+          "tick": 699,
+          "state": "Running"
+        },
+        {
+          "tick": 829,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 834,
+          "state": "Switching"
+        },
+        {
+          "tick": 836,
+          "state": "Falling"
+        },
+        {
+          "tick": 871,
+          "state": "Running"
+        },
+        {
+          "tick": 903,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 909,
+          "state": "Switching"
+        },
+        {
+          "tick": 910,
+          "state": "Falling"
+        },
+        {
+          "tick": 946,
+          "state": "Running"
+        },
+        {
+          "tick": 1036,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1044,
+          "state": "Switching"
+        },
+        {
+          "tick": 1045,
+          "state": "Falling"
+        },
+        {
+          "tick": 1082,
+          "state": "Running"
+        },
+        {
+          "tick": 1294,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1299,
+          "state": "Switching"
+        },
+        {
+          "tick": 1300,
+          "state": "Falling"
+        },
+        {
+          "tick": 1336,
+          "state": "Running"
+        },
+        {
+          "tick": 1475,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1479,
+          "state": "Switching"
+        },
+        {
+          "tick": 1481,
+          "state": "Falling"
+        },
+        {
+          "tick": 1514,
+          "state": "Running"
+        },
+        {
+          "tick": 1520,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1526,
+          "state": "Switching"
+        },
+        {
+          "tick": 1527,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1533,
+          "state": "Switching"
+        },
+        {
+          "tick": 1534,
+          "state": "Falling"
+        },
+        {
+          "tick": 1545,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1586,
+          "state": "Switching"
+        }
+      ],
+      "bots": [
+        {
+          "id": "ai-0",
+          "charId": "dash",
+          "name": "Bolt",
+          "x": 5532.388266666774,
+          "y": 64,
+          "g": -1,
+          "switches": 11,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-1",
+          "charId": "leaf",
+          "name": "Kidlat",
+          "x": 5531.781600000107,
+          "y": 64,
+          "g": -1,
+          "switches": 11,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-2",
+          "charId": "spark",
+          "name": "Sinag",
+          "x": 5777.457333333384,
+          "y": 64,
+          "g": -1,
+          "switches": 11,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-3",
+          "charId": "mist",
+          "name": "Hangin",
+          "x": 4938.866666666729,
+          "y": 194.91666666666669,
+          "g": -1,
+          "switches": 14,
+          "deaths": 1,
+          "finished": false,
+          "finishTime": null,
+          "state": "Falling"
+        },
+        {
+          "id": "ai-4",
+          "charId": "rush",
+          "name": "Tala",
+          "x": 4860.000000000051,
+          "y": 364.58333333333337,
+          "g": 1,
+          "switches": 13,
+          "deaths": 1,
+          "finished": false,
+          "finishTime": null,
+          "state": "Evaluating"
+        },
+        {
+          "id": "ai-5",
+          "charId": "pixie",
+          "name": "Bituin",
+          "x": 5530.908000000107,
+          "y": 64,
+          "g": -1,
+          "switches": 11,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-6",
+          "charId": "wave",
+          "name": "Alon",
+          "x": 4872.98266666671,
+          "y": 280.66666666666674,
+          "g": 1,
+          "switches": 13,
+          "deaths": 1,
+          "finished": false,
+          "finishTime": null,
+          "state": "Evaluating"
+        }
+      ]
+    },
+    "expert": {
+      "seed": 20266,
+      "ticksRun": 1800,
+      "elapsedMs": 282.69,
+      "msPerFrame": 0.1571,
+      "stateTransitions": [
+        {
+          "tick": 2,
+          "state": "Running"
+        },
+        {
+          "tick": 196,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 200,
+          "state": "Switching"
+        },
+        {
+          "tick": 201,
+          "state": "Falling"
+        },
+        {
+          "tick": 237,
+          "state": "Running"
+        },
+        {
+          "tick": 289,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 293,
+          "state": "Switching"
+        },
+        {
+          "tick": 294,
+          "state": "Falling"
+        },
+        {
+          "tick": 327,
+          "state": "Running"
+        },
+        {
+          "tick": 529,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 532,
+          "state": "Switching"
+        },
+        {
+          "tick": 533,
+          "state": "Falling"
+        },
+        {
+          "tick": 567,
+          "state": "Running"
+        },
+        {
+          "tick": 829,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 832,
+          "state": "Switching"
+        },
+        {
+          "tick": 833,
+          "state": "Falling"
+        },
+        {
+          "tick": 869,
+          "state": "Running"
+        },
+        {
+          "tick": 942,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 954,
+          "state": "Switching"
+        },
+        {
+          "tick": 955,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 960,
+          "state": "Switching"
+        },
+        {
+          "tick": 961,
+          "state": "Falling"
+        },
+        {
+          "tick": 968,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 973,
+          "state": "Switching"
+        },
+        {
+          "tick": 974,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 979,
+          "state": "Switching"
+        },
+        {
+          "tick": 980,
+          "state": "Falling"
+        },
+        {
+          "tick": 986,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 991,
+          "state": "Switching"
+        },
+        {
+          "tick": 992,
+          "state": "Falling"
+        },
+        {
+          "tick": 1003,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1007,
+          "state": "Falling"
+        },
+        {
+          "tick": 1011,
+          "state": "Running"
+        },
+        {
+          "tick": 1046,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1051,
+          "state": "Switching"
+        },
+        {
+          "tick": 1052,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1056,
+          "state": "Switching"
+        },
+        {
+          "tick": 1057,
+          "state": "Falling"
+        },
+        {
+          "tick": 1064,
+          "state": "Evaluating"
+        },
+        {
+          "tick": 1068,
+          "state": "Switching"
+        }
+      ],
+      "bots": [
+        {
+          "id": "ai-0",
+          "charId": "dash",
+          "name": "Sinag",
+          "x": 5867.411925333475,
+          "y": 64,
+          "g": -1,
+          "switches": 25,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Evaluating"
+        },
+        {
+          "id": "ai-1",
+          "charId": "leaf",
+          "name": "Ulan",
+          "x": 5877.454442666842,
+          "y": 141.66666666666666,
+          "g": 1,
+          "switches": 28,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Falling"
+        },
+        {
+          "id": "ai-2",
+          "charId": "spark",
+          "name": "Tala",
+          "x": 5959.96208000009,
+          "y": 192,
+          "g": -1,
+          "switches": 29,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-3",
+          "charId": "mist",
+          "name": "Hangin",
+          "x": 5962.102400000099,
+          "y": 150,
+          "g": 1,
+          "switches": 28,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-4",
+          "charId": "rush",
+          "name": "Agos",
+          "x": 5263.433333333441,
+          "y": 64,
+          "g": -1,
+          "switches": 23,
+          "deaths": 1,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-5",
+          "charId": "pixie",
+          "name": "Dagat",
+          "x": 6000.414613333354,
+          "y": 150,
+          "g": 1,
+          "switches": 28,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        },
+        {
+          "id": "ai-6",
+          "charId": "wave",
+          "name": "Bolt",
+          "x": 5728.001866666734,
+          "y": 64,
+          "g": -1,
+          "switches": 19,
+          "deaths": 0,
+          "finished": false,
+          "finishTime": null,
+          "state": "Running"
+        }
+      ]
+    }
+  },
+  "moverHard8Racers": {
+    "seed": 9191,
+    "ticksRun": 1800,
+    "elapsedMs": 357.16,
+    "msPerFrame": 0.1984,
+    "bots": [
+      {
+        "id": "ai-0",
+        "x": 6954.054076799946,
+        "y": 278,
+        "switches": 42,
+        "deaths": 0,
+        "finished": false,
+        "finishTime": null,
+        "state": "Running"
+      },
+      {
+        "id": "ai-1",
+        "x": 7182.1064010665905,
+        "y": 278,
+        "switches": 46,
+        "deaths": 0,
+        "finished": false,
+        "finishTime": null,
+        "state": "Running"
+      },
+      {
+        "id": "ai-2",
+        "x": 6912.238705066555,
+        "y": 278,
+        "switches": 44,
+        "deaths": 0,
+        "finished": false,
+        "finishTime": null,
+        "state": "Running"
+      },
+      {
+        "id": "ai-3",
+        "x": 6798.687908266563,
+        "y": 278,
+        "switches": 42,
+        "deaths": 0,
+        "finished": false,
+        "finishTime": null,
+        "state": "Running"
+      },
+      {
+        "id": "ai-4",
+        "x": 7342.522627199879,
+        "y": 265.25,
+        "switches": 42,
+        "deaths": 0,
+        "finished": false,
+        "finishTime": null,
+        "state": "Falling"
+      },
+      {
+        "id": "ai-5",
+        "x": 7373.807258666602,
+        "y": 268.5,
+        "switches": 45,
+        "deaths": 0,
+        "finished": false,
+        "finishTime": null,
+        "state": "Evaluating"
+      },
+      {
+        "id": "ai-6",
+        "x": 7061.772979839891,
+        "y": 278,
+        "switches": 44,
+        "deaths": 0,
+        "finished": false,
+        "finishTime": null,
+        "state": "Running"
+      }
+    ]
+  }
+}

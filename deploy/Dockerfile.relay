@@ -1,0 +1,31 @@
+# LUTANGAI v1.0.0 standalone /ws Multiplayer Relay image (signalling-only).
+# Use when Flutter Web is hosted separately (Firebase Hosting, Vercel, CDN)
+# or when serving Android/Windows/Web clients against a dedicated relay.
+# Build from the lutangai_flutter root:
+#   docker build -f deploy/Dockerfile.relay -t lutangai-relay:1.0.0 .
+
+FROM node:22-alpine
+
+WORKDIR /app/server
+COPY server/package.json server/package-lock.json* ./
+RUN npm ci --omit=dev && npm cache clean --force
+
+COPY server/index.mjs server/rooms.mjs ./
+
+ENV NODE_ENV=production
+ENV HOST=0.0.0.0
+ENV PORT=9000
+ENV WS_PATH=/ws
+ENV SIGNALLING_ONLY=true
+ENV PROXIED=true
+ENV LOG_FORMAT=json
+
+RUN addgroup -S lutangai && adduser -S lutangai -G lutangai
+USER lutangai
+
+EXPOSE 9000
+
+HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
+  CMD wget -qO- http://127.0.0.1:9000/health | grep -q '"ok":true' || exit 1
+
+CMD ["node", "index.mjs", "--signalling-only", "--proxied"]
