@@ -266,7 +266,7 @@ void main() {
 
             c.endNow();
             expect(summary, isNotNull);
-            container
+            await container
                 .read(raceSessionProvider.notifier)
                 .recordRaceSummary(summary!);
 
@@ -303,7 +303,7 @@ void main() {
             runFrames(c, 60);
             c.endNow();
             expect(summary, isNotNull, reason: 'round $round');
-            container
+            await container
                 .read(raceSessionProvider.notifier)
                 .recordRaceSummary(summary!);
 
