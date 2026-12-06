@@ -43,10 +43,21 @@ class _LeaderboardsScreenState extends ConsumerState<LeaderboardsScreen> {
           double? time;
           String? charId;
           if (!_sampleMode) {
+            // Prefer lightweight personal bests (always saved on finish), then
+            // fall back to ghost payloads / legacy bestTimes.
+            final pb = profile.personalBestFor(m.id, _length, _track);
             final g = profile.ghostFor(m.id, _length, _track);
-            if (g != null) {
+            final legacy =
+                profile.bestTimes[PlayerProfile.bestKey(m.id, _length, _track)];
+            if (pb != null) {
+              time = pb.time;
+              charId = pb.charId;
+            } else if (g != null) {
               time = g.time;
               charId = g.charId;
+            } else if (legacy != null) {
+              time = legacy;
+              charId = profile.charId;
             }
           } else if (_sampleTimes.containsKey(m.id)) {
             final s = _sampleTimes[m.id]!;

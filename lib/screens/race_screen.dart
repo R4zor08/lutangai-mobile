@@ -220,7 +220,7 @@ class _RaceScreenState extends ConsumerState<RaceScreen>
     }
   }
 
-  void _handleRaceOver(RaceSummary summary) {
+  Future<void> _handleRaceOver(RaceSummary summary) async {
     if (!mounted || _navigatedOut) return;
     _navigatedOut = true;
     final me = summary.standings.where((s) => s.isPlayer).firstOrNull;
@@ -230,7 +230,10 @@ class _RaceScreenState extends ConsumerState<RaceScreen>
               me.position == 1 &&
               (me.finished || summary.mode == GameMode.endless));
 
-    ref.read(raceSessionProvider.notifier).recordRaceSummary(summary);
+    // Persist leaderboard / ghost / stats before leaving the race screen so a
+    // quick navigation or kill cannot drop the result.
+    await ref.read(raceSessionProvider.notifier).recordRaceSummary(summary);
+    if (!mounted) return;
     ref
         .read(navigationProvider.notifier)
         .goTo(won ? AppScreen.victory : AppScreen.results);
