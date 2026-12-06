@@ -186,11 +186,12 @@ class ProfileNotifier extends Notifier<PlayerProfile> {
     ref.read(storageServiceProvider).saveProfile(next);
   }
 
-  ({bool savedGhost, ({String text, bool done})? challenge}) recordMatchResult(
+  Future<({bool savedGhost, ({String text, bool done})? challenge})>
+  recordMatchResult(
     RaceSummary s, {
     required bool isDaily,
     required bool cupWon,
-  }) {
+  }) async {
     final me = s.standings.where((x) => x.isPlayer).firstOrNull;
     final counts = s.mode != GameMode.practice && s.mode != GameMode.tutorial;
     final won =
@@ -253,17 +254,41 @@ class ProfileNotifier extends Notifier<PlayerProfile> {
     }
 
     final nextBestTimes = Map<String, double>.from(state.bestTimes);
-    if (s.mode == GameMode.solo && (me?.finished ?? false)) {
-      final key = '${s.mapId}:${s.length.name}:${s.track.name}';
-      final prev = nextBestTimes[key];
-      if (prev == null || time < prev) {
+    final nextPersonal = Map<String, PersonalBest>.from(state.personalBests);
+    // Competitive finishes (solo / tournament / online) record a lightweight
+    // personal best for the Leaderboards screen. Practice/tutorial/endless do
+    // not set timed map rows. Eliminated (unfinished) racers are skipped.
+    final recordsBoard =
+        counts &&
+        (me?.finished ?? false) &&
+        (s.mode == GameMode.solo ||
+            s.mode == GameMode.tournament ||
+            s.mode == GameMode.online);
+    if (recordsBoard) {
+      final key = PlayerProfile.bestKey(s.mapId, s.length, s.track);
+      final prev = nextPersonal[key];
+      final prevTime = nextBestTimes[key] ?? prev?.time;
+      if (prevTime == null || time < prevTime) {
         nextBestTimes[key] = time;
+        nextPersonal[key] = PersonalBest(
+          time: time,
+          charId: me!.charId,
+          nickname: state.nickname,
+          recordedAt: today,
+          position: me.position,
+          mode: s.mode.name,
+          mapId: s.mapId,
+          length: s.length,
+          track: s.track,
+        );
       }
     }
 
     var savedGhost = false;
     final nextGhosts = Map<String, GhostSummary>.from(state.ghosts);
+    // Offline solo only — ghost samples are large; never block the PB write.
     if (s.samples != null &&
+        s.samples!.isNotEmpty &&
         (me?.finished ?? false) &&
         s.mode == GameMode.solo) {
       final gKey = PlayerProfile.ghostKey(s.mapId, s.length, s.track);
@@ -315,12 +340,14 @@ class ProfileNotifier extends Notifier<PlayerProfile> {
         daily: dailyState,
         ghosts: nextGhosts,
         bestTimes: nextBestTimes,
+        personalBests: nextPersonal,
         tutorialDone: nextTutorialDone,
         seen: nextSeen,
       ),
     );
     state = next;
-    ref.read(storageServiceProvider).saveProfile(next);
+    // Await persistence so a quick app switch/kill cannot drop the PB.
+    await ref.read(storageServiceProvider).saveProfile(next);
     return (savedGhost: savedGhost, challenge: challengeSummary);
   }
 }
@@ -565,7 +592,7 @@ class RaceSessionNotifier extends Notifier<RaceSessionState> {
     );
   }
 
-  void recordRaceSummary(RaceSummary summary) {
+  Future<void> recordRaceSummary(RaceSummary summary) async {
     final wasTutorialDone = ref.read(profileProvider).tutorialDone;
     CupState? nextCup = state.cup;
     var cupWon = false;
@@ -576,16 +603,14 @@ class RaceSessionNotifier extends Notifier<RaceSessionState> {
           nextCup.table.isNotEmpty &&
           nextCup.table.first.isPlayer;
     }
-    final res = ref
+    final res = await ref
         .read(profileProvider.notifier)
         .recordMatchResult(summary, isDaily: state.isDaily, cupWon: cupWon);
     final isNowTutorialDone = ref.read(profileProvider).tutorialDone;
+    final profile = ref.read(profileProvider);
     final hasGhost =
         summary.mode == GameMode.solo &&
-        ref
-                .read(profileProvider)
-                .ghostFor(summary.mapId, summary.length, summary.track) !=
-            null;
+        profile.ghostFor(summary.mapId, summary.length, summary.track) != null;
     state = state.copyWith(
       standings: summary.standings,
       cup: nextCup,
