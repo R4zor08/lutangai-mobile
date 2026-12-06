@@ -162,7 +162,19 @@ class GhostSummary {
   };
 
   factory GhostSummary.fromJson(Map<String, dynamic> json) {
-    final rawSamples = json['samples'] as List<dynamic>? ?? const <dynamic>[];
+    final rawSamples = json['samples'] is List
+        ? json['samples'] as List<dynamic>
+        : const <dynamic>[];
+    final samples = <GhostSample>[];
+    for (final e in rawSamples) {
+      // jsonDecode nested arrays are List<dynamic> / List<Object?> — accept both.
+      if (e is! List || e.length < 3) continue;
+      try {
+        samples.add(GhostSample.fromJson(List<dynamic>.from(e)));
+      } catch (_) {
+        // Skip a corrupt sample; keep the rest of the ghost.
+      }
+    }
     return GhostSummary(
       seed: (json['seed'] as num?)?.toInt() ?? 0,
       mapId: json['mapId'] as String? ?? 'first-run',
@@ -176,13 +188,66 @@ class GhostSummary {
         (t) => t.name == json['track'],
         orElse: () => TrackLevel.normal,
       ),
-      samples: rawSamples
-          .whereType<List<dynamic>>()
-          .where((e) => e.length >= 3)
-          .map(GhostSample.fromJson)
-          .toList(growable: false),
+      samples: samples,
     );
   }
+}
+
+/// Lightweight personal-best row for the Leaderboards screen.
+/// Independent of ghost sample payloads so a large/failed ghost write cannot
+/// wipe the visible time after restart.
+class PersonalBest {
+  const PersonalBest({
+    required this.time,
+    required this.charId,
+    required this.nickname,
+    required this.recordedAt,
+    required this.position,
+    required this.mode,
+    this.mapId = 'first-run',
+    this.length = RaceLength.standard,
+    this.track = TrackLevel.normal,
+  });
+
+  final double time;
+  final String charId;
+  final String nickname;
+  final String recordedAt;
+  final int position;
+  final String mode;
+  final String mapId;
+  final RaceLength length;
+  final TrackLevel track;
+
+  Map<String, dynamic> toJson() => <String, dynamic>{
+    'time': time,
+    'charId': charId,
+    'nickname': nickname,
+    'recordedAt': recordedAt,
+    'position': position,
+    'mode': mode,
+    'mapId': mapId,
+    'length': length.name,
+    'track': track.name,
+  };
+
+  factory PersonalBest.fromJson(Map<String, dynamic> json) => PersonalBest(
+    time: (json['time'] as num?)?.toDouble() ?? 0.0,
+    charId: json['charId'] as String? ?? 'ember',
+    nickname: json['nickname'] as String? ?? 'Runner',
+    recordedAt: json['recordedAt'] as String? ?? '',
+    position: (json['position'] as num?)?.toInt() ?? 0,
+    mode: json['mode'] as String? ?? GameMode.solo.name,
+    mapId: json['mapId'] as String? ?? 'first-run',
+    length: RaceLength.values.firstWhere(
+      (l) => l.name == json['length'],
+      orElse: () => RaceLength.standard,
+    ),
+    track: TrackLevel.values.firstWhere(
+      (t) => t.name == json['track'],
+      orElse: () => TrackLevel.normal,
+    ),
+  );
 }
 
 class DailyRecord {
@@ -224,6 +289,7 @@ class PlayerProfile {
     this.stats = const PlayerStats(),
     this.ghosts = const <String, GhostSummary>{},
     this.bestTimes = const <String, double>{},
+    this.personalBests = const <String, PersonalBest>{},
     this.daily = const DailyRecord(),
     this.outfits = const <String, String>{},
     this.tutorialDone = false,
@@ -241,6 +307,10 @@ class PlayerProfile {
   final PlayerStats stats;
   final Map<String, GhostSummary> ghosts;
   final Map<String, double> bestTimes;
+
+  /// Leaderboard rows (time + identity). Survives even if ghost samples fail
+  /// to persist under SharedPreferences size limits.
+  final Map<String, PersonalBest> personalBests;
   final DailyRecord daily;
   final Map<String, String> outfits;
   final bool tutorialDone;
@@ -258,11 +328,24 @@ class PlayerProfile {
     TrackLevel track = TrackLevel.normal,
   ]) => '$mapId:${length.name}:${track.name}:${GameConstants.genVersion}';
 
+  /// Leaderboard / best-time key (no gen version — times outlive layout gens).
+  static String bestKey(
+    String mapId,
+    RaceLength length, [
+    TrackLevel track = TrackLevel.normal,
+  ]) => '$mapId:${length.name}:${track.name}';
+
   GhostSummary? ghostFor(
     String mapId,
     RaceLength length, [
     TrackLevel track = TrackLevel.normal,
   ]) => ghosts[ghostKey(mapId, length, track)];
+
+  PersonalBest? personalBestFor(
+    String mapId,
+    RaceLength length, [
+    TrackLevel track = TrackLevel.normal,
+  ]) => personalBests[bestKey(mapId, length, track)];
 
   OutfitDef wornOutfitFor(String runnerId) {
     final chosenId = outfits[runnerId];
@@ -277,6 +360,7 @@ class PlayerProfile {
     String? nickname,
     LastRaceChoice? last,
     bool clearLast = false,
+    Map<String, PersonalBest>? personalBests,
     PlayerStats? stats,
     Map<String, GhostSummary>? ghosts,
     Map<String, double>? bestTimes,
@@ -295,6 +379,7 @@ class PlayerProfile {
       stats: stats ?? this.stats,
       ghosts: ghosts ?? this.ghosts,
       bestTimes: bestTimes ?? this.bestTimes,
+      personalBests: personalBests ?? this.personalBests,
       daily: daily ?? this.daily,
       outfits: outfits ?? this.outfits,
       tutorialDone: tutorialDone ?? this.tutorialDone,
@@ -310,6 +395,7 @@ class PlayerProfile {
     'stats': stats.toJson(),
     'ghosts': ghosts.map((k, v) => MapEntry(k, v.toJson())),
     'bestTimes': bestTimes,
+    'personalBests': personalBests.map((k, v) => MapEntry(k, v.toJson())),
     'daily': daily.toJson(),
     'outfits': outfits,
     'tutorialDone': tutorialDone,
@@ -326,6 +412,7 @@ class PlayerProfile {
 
     final rawGhosts = asMap(json['ghosts']);
     final rawBest = asMap(json['bestTimes']);
+    final rawPersonal = asMap(json['personalBests']);
     final rawOutfits = asMap(json['outfits']);
     final rawAchievements = asMap(json['achievements']);
     final rawSeen = json['seen'] is List
@@ -348,6 +435,46 @@ class PlayerProfile {
       final v = e.value;
       if (v is num) bestTimes[e.key] = v.toDouble();
     }
+    final personalBests = <String, PersonalBest>{};
+    for (final e in rawPersonal.entries) {
+      try {
+        final v = e.value;
+        if (v is Map) {
+          personalBests[e.key] = PersonalBest.fromJson(
+            Map<String, dynamic>.from(v),
+          );
+        }
+      } catch (_) {
+        // Skip corrupt row.
+      }
+    }
+    // Migrate legacy bestTimes → personalBests when missing.
+    for (final e in bestTimes.entries) {
+      if (personalBests.containsKey(e.key)) continue;
+      String charId = 'ember';
+      final parts = e.key.split(':');
+      if (parts.length >= 3) {
+        for (final g in ghosts.values) {
+          if (g.mapId == parts[0] &&
+              g.length.name == parts[1] &&
+              g.track.name == parts[2]) {
+            charId = g.charId;
+            break;
+          }
+        }
+      }
+      personalBests[e.key] = PersonalBest(
+        time: e.value,
+        charId: charId,
+        nickname: json['nickname'] is String
+            ? json['nickname'] as String
+            : 'Runner',
+        recordedAt: '',
+        position: 0,
+        mode: GameMode.solo.name,
+        mapId: parts.isNotEmpty ? parts.first : 'first-run',
+      );
+    }
 
     String nick = json['nickname'] is String
         ? json['nickname'] as String
@@ -369,6 +496,7 @@ class PlayerProfile {
       ),
       ghosts: ghosts,
       bestTimes: bestTimes,
+      personalBests: personalBests,
       daily: DailyRecord.fromJson(
         json['daily'] is Map
             ? Map<String, dynamic>.from(json['daily'] as Map)
