@@ -1,4 +1,4 @@
-import 'dart:convert';
+﻿import 'dart:convert';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -134,9 +134,7 @@ void main() {
 
     test('personal records, local leaderboard, ghost data and stats', () async {
       final first = _container(await StorageService.create());
-      first
-          .read(profileProvider.notifier)
-          .recordMatchResult(
+      await first.read(profileProvider.notifier).recordMatchResult(
             _summary(
               samples: const <GhostSample>[
                 GhostSample(100.0, 200.0, 1),
@@ -148,9 +146,7 @@ void main() {
             cupWon: false,
           );
       // A slower second run must not overwrite the personal best.
-      first
-          .read(profileProvider.notifier)
-          .recordMatchResult(
+      await first.read(profileProvider.notifier).recordMatchResult(
             _summary(
               time: 75.0,
               samples: const <GhostSample>[GhostSample(1, 2, 1)],
@@ -167,6 +163,14 @@ void main() {
       expect(p.stats.perfects, 16);
       expect(p.stats.switches, 84);
       expect(p.bestTimes['first-run:short:normal'], closeTo(61.5, 1e-9));
+      final pb = p.personalBestFor(
+        'first-run',
+        RaceLength.short,
+        TrackLevel.normal,
+      );
+      expect(pb, isNotNull, reason: 'personal best must survive restart');
+      expect(pb!.time, closeTo(61.5, 1e-9));
+      expect(pb.charId, 'wave');
 
       final g = p.ghostFor('first-run', RaceLength.short, TrackLevel.normal);
       expect(g, isNotNull, reason: 'ghost-racing data must survive restart');
@@ -183,7 +187,7 @@ void main() {
     test('daily record and tutorial progress persist', () async {
       final first = _container(await StorageService.create());
       first.read(profileProvider.notifier).markTutorialDone();
-      first
+      await first
           .read(profileProvider.notifier)
           .recordMatchResult(_summary(), isDaily: true, cupWon: false);
       final second = _container(await _coldRestart());
@@ -198,9 +202,7 @@ void main() {
       'the loaded ghost drives a RaceController again after restart',
       () async {
         final first = _container(await StorageService.create());
-        first
-            .read(profileProvider.notifier)
-            .recordMatchResult(
+        await first.read(profileProvider.notifier).recordMatchResult(
               _summary(
                 samples: <GhostSample>[
                   for (var i = 0; i < 30; i++)
@@ -240,7 +242,7 @@ void main() {
         contains('first-steps'),
       );
 
-      notifier.recordMatchResult(
+      await notifier.recordMatchResult(
         _summary(samples: const <GhostSample>[GhostSample(1, 2, 1)]),
         isDaily: false,
         cupWon: false,
@@ -253,7 +255,11 @@ void main() {
       final stamp = afterRace['first-race'];
 
       // Another race never re-stamps an earlier unlock.
-      notifier.recordMatchResult(_summary(), isDaily: false, cupWon: false);
+      await notifier.recordMatchResult(
+        _summary(),
+        isDaily: false,
+        cupWon: false,
+      );
       expect(first.read(profileProvider).achievements['first-race'], stamp);
 
       final second = _container(await _coldRestart());
@@ -318,7 +324,12 @@ void main() {
       expect(p.charId, 'leaf');
       expect(p.stats.races, 7);
       expect(p.bestTimes, <String, double>{'a': 12.5});
-      expect(p.ghosts.keys, <String>['good']);
+      // Non-map entries are dropped; corrupt samples are skipped but the ghost
+      // shell is kept so personal-best / time metadata still loads.
+      expect(p.ghosts.containsKey('worse'), isFalse);
+      expect(p.ghosts.containsKey('good'), isTrue);
+      expect(p.ghosts['good']!.samples, hasLength(1));
+      expect(p.ghosts['bad']!.samples, isEmpty);
     });
 
     test('wrongly typed settings fields fall back individually', () async {
@@ -443,3 +454,4 @@ void main() {
     });
   });
 }
+
