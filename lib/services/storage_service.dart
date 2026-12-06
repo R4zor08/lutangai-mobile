@@ -49,8 +49,28 @@ class StorageService {
     return const PlayerProfile();
   }
 
-  Future<void> saveProfile(PlayerProfile profile) =>
-      setString(StorageKeys.profile, jsonEncode(profile.toJson()));
+  /// Persists the profile. If the full payload (large ghost samples) fails
+  /// under platform storage limits, retries with sample-stripped ghosts so
+  /// personal bests / stats are never silently lost.
+  Future<bool> saveProfile(PlayerProfile profile) async {
+    final encoded = jsonEncode(profile.toJson());
+    if (await setString(StorageKeys.profile, encoded)) return true;
+
+    final strippedGhosts = <String, GhostSummary>{
+      for (final e in profile.ghosts.entries)
+        e.key: GhostSummary(
+          seed: e.value.seed,
+          mapId: e.value.mapId,
+          length: e.value.length,
+          charId: e.value.charId,
+          time: e.value.time,
+          track: e.value.track,
+          samples: const <GhostSample>[],
+        ),
+    };
+    final fallback = profile.copyWith(ghosts: strippedGhosts);
+    return setString(StorageKeys.profile, jsonEncode(fallback.toJson()));
+  }
 
   GameSettings loadSettings() {
     final raw = getString(StorageKeys.settings);
