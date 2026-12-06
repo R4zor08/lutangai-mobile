@@ -374,7 +374,7 @@ void main() {
 
       // Now verify Tutorial lessons summary in ResultsScreen
       container.read(raceSessionProvider.notifier).startTutorial();
-      container.read(raceSessionProvider.notifier).recordRaceSummary(
+      await container.read(raceSessionProvider.notifier).recordRaceSummary(
             const RaceSummary(
               standings: <StandingRow>[
                 StandingRow(
